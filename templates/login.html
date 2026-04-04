@@ -1,15 +1,28 @@
 {% extends 'layout.html' %}
 
-<form action="/login">
+{% block body %}
+    <div class="card">
+        <div class="card-content">
 
-    <label class="label">Username:</label>
-    <input class="input is-primary" placeholder="Username"/>
+            <h1>LOGIN</h1>
 
-     <label class="label">Password:</label>
-    <input class="input is-info" placeholder="Password"/>
+            <form action="/auth/login">
 
-    <button class="button is-primary" type="submit">
-        LOGIN
-    </button>
+            <label class="label">Email:</label>
+            <input class="input is-primary" placeholder="johndoe@gmail.com" name="email"/>
 
-</form>
+            <label class="label">Password:</label>
+            <input class="input is-info" placeholder="Password" name="password"/>
+
+            <button class="button is-primary" type="submit">
+                LOGIN
+            </button>
+            
+            <a href="/create">
+                CREATE AN ACCOUNT
+            </a>
+
+            </form>
+        </div>
+    </div>
+{% endblock %}
