@@ -3,12 +3,14 @@ from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-auth = APIRouter(prefix='/auth',)
+templates = Jinja2Templates(directory="templates")
+
+auth = APIRouter(prefix='/auth', tags=[])
 
 @auth.get("/", response_class=HTMLResponse)
 async def P_login(request: Request):
     return templates.TemplateResponse(
-        name="login.html"
+        name="landing.html",
         request=request,
     )
 
