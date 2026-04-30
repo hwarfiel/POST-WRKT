@@ -1,43 +1,32 @@
-from fastapi import FastAPI, Form, Request
+from fastapi import FastAPI, Form, Request, APIRouter
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+import uvicorn
 
-from auth import auth
-from camera import camera
-from feed import feed
-from profile import profile 
+from db import get_db, init_db
+
+from auth import router as auth_router
+from camera import router as camera_router
+from feed import router as feed_router
+from profile import router as profile_router
 
 app = FastAPI()
-app.include_router(auth.auth)
-app.include_router(camera.camera)
-app.include_router(feed.feed)
-app.include_roster(profile.profile)
+app.include_router(auth_router)
+app.include_router(camera_router)
+app.include_router(feed_router)
+app.include_router(profile_router)
 
 app.mount("/static", StaticFiles(directory="static"), name="static")
 templates = Jinja2Templates(directory="templates")
 
 @app.get('/', response_class=HTMLResponse)
-async def P_landing(request: Request):
+def P_landing(request: Request):
     return templates.TemplateResponse(
         name="landing.html",
         request=request,
     )
 
-# @app.get('/camera', response_class=HTMLResponse)
-# async def P_camera():
-#     return templates.TemplateResponse(
-#         name="camera.html"
-#     )
-
-# @app.get('/feed', response_class=HTMLResponse)
-# async def P_home():
-#     return templates.TemplateResponse(
-#         name="feed.html"
-#     )
-
-# @app.get('/account', response_class=HTMLResponse)
-# async def P_account():
-#     return templates.TemplateResponse(
-#         name="account.html"
-#     )
+if __name__ == "__main__":
+     uvicorn.run("main:app", host="127.0.0.1", port=8000, reload=True)
+    # Use "main:app" string for auto-reload to work
