@@ -1,13 +1,18 @@
 # POST-WRKT
 
 ## Description
-POST-WRKT is a social media app revolving around fitness. Through the app people can take a photo of there daily workout (NATTY) or upload a photo (NOT-NATTY) to post once daily.
+POST-WRKT is a social media app revolving around fitness. Through the app people can take a photo of there daily workout (NATTY) or upload a photo (NOT-NATTY) to post once daily. Think Like BeReal but for fitness.
 
 ## Tech Stack
 Backend - Python
 Front-End - React-Native
 
 ## Features
+
+## Authentication
+- Create an Account using Email and password
+- Sign in using email and password
+- Password Resets thorugh email
 
 ### Feed
 - Displays all posted photos from today in order from newest to oldest. Each Photo posted should have the NATTY (in green) or NOT-NATTY (in red) tag.
@@ -22,9 +27,12 @@ Front-End - React-Native
 - The profile page should have a profile photo.
 - Each Profile should display the total number of photos posted with the title (day's worked out)
 - Each profile should have a streak of that has days in a row that a person has posted. If a user misses a day it resets to zero
-- Each Profile photo.
+- Each Profile should have a section were you can share your workout schedule publicly if you so desire.
 
 ### Discover
+- See today's posts from public profiles (still with natty and not-natty marks).
+- Search for users to follow and send follow requests too (make sure the search can find people even with spelling errors).
+- 
 
 ### Special Developer Instructions
 - Create A README file with instructions of how to launch this app on railway, the apple app store, and google play store.
