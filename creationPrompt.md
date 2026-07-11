@@ -10,8 +10,7 @@ Front-End - React-Native
 ## Features
 
 ### Feed
-- Displays all posted photos from today in order from newest to oldest.
-- 
+- Displays all posted photos from today in order from newest to oldest. Each Photo posted should have the NATTY (in green) or NOT-NATTY (in red) tag.
 
 ### Post
 - Once a day users can post a photo.
@@ -19,6 +18,11 @@ Front-End - React-Native
 - Make sure taking the photo in the app you can take it using the forward facing camera or rear facing camera.
 
 ### Profile
+- Each users profile can eithier be public (anyone can view thier profile and follow that profile) or private (users must send a follow request that is accepted by that user).
+- The profile page should have a profile photo.
+- Each Profile should display the total number of photos posted with the title (day's worked out)
+- Each profile should have a streak of that has days in a row that a person has posted. If a user misses a day it resets to zero
+- Each Profile photo.
 
 ### Discover
 
