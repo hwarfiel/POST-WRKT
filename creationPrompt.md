@@ -71,3 +71,4 @@ POST-WRKT is a social media app revolving around fitness. Through the app people
 
 ### Other Notes
 - Fill in whatever I may have missed to make this app work.
+- 
