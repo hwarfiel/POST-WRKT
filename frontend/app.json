@@ -1,0 +1,65 @@
+{
+  "expo": {
+    "name": "POST-WRKT",
+    "slug": "post-wrkt",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "postwrkt",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "icon": "./assets/logo.png",
+    "splash": {
+      "image": "./assets/logo.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0B0F14"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "app.postwrkt.client",
+      "infoPlist": {
+        "NSCameraUsageDescription": "POST-WRKT uses the camera so you can shoot your workout photo live (NATTY).",
+        "NSPhotoLibraryUsageDescription": "POST-WRKT can upload a workout photo from your library (NOT-NATTY).",
+        "NSLocationWhenInUseUsageDescription": "POST-WRKT uses a coarse, city-level location to show nearby workouts in Discover. Your exact location is never stored or shared."
+      }
+    },
+    "android": {
+      "package": "app.postwrkt.client",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/logo.png",
+        "backgroundColor": "#0B0F14"
+      },
+      "permissions": [
+        "CAMERA",
+        "ACCESS_COARSE_LOCATION"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/logo.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "POST-WRKT uses the camera so you can shoot your workout photo live (NATTY)."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "POST-WRKT can upload a workout photo from your library (NOT-NATTY)."
+        }
+      ],
+      "expo-asset"
+    ],
+    "experiments": {
+      "typedRoutes": false
+    },
+    "extra": {
+      "apiBaseUrl": "http://localhost:8000"
+    }
+  }
+}

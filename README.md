@@ -15,6 +15,7 @@
 | Path | What it is |
 | --- | --- |
 | `backend/` | **FastAPI** backend — the implemented, tested core of the product. |
+| `frontend/` | **Expo / React Native** (TypeScript) mobile client — iOS, Android, and web. |
 | `docs/BRANDING.md` | Brand & design guide (palette, NATTY/NOT-NATTY semantics, theming). |
 | `docs/legal/` | Privacy Policy, Terms of Service, and EULA templates (App Store required). |
 | `static/` | App logos (`logo.png`, `logo2.png`). |
@@ -40,9 +41,15 @@ implementations (swap the backend via env vars for production):
 - **Image moderation** (`app/services/moderation.py`) — `stub` for dev; `rekognition` for prod.
 - **Email** (`app/services/email.py`) — `console` for dev; SES/Resend/Postmark for prod.
 
-**Not built in this pass:** the **React Native / Expo mobile client** (camera,
-push, store builds) and live third-party integrations. The API is designed to be
-the contract that client consumes — see the OpenAPI docs at `/docs` when running.
+The **Expo / React Native mobile client** (`frontend/`) is built in TypeScript
+with Expo Router and TanStack Query: auth (age gate + legal acceptance), the
+NATTY/NOT-NATTY posting flow (in-app camera vs. library), feed with onboarding,
+Discover (search + coarse-location nearby), profiles with streaks, notifications,
+block/report/hide, light/dark theming, and the permanent account-deletion flow.
+It type-checks, lints, and bundles for web; see [`frontend/README.md`](frontend/README.md).
+
+**Deferred:** live third-party integrations (real S3/Rekognition/SES accounts)
+and device push-token wiring for Expo Notifications.
 
 ---
 
