@@ -16,8 +16,12 @@ import Constants from 'expo-constants';
 import { TOKEN_KEYS, deleteItem, getItem, setItem } from '../lib/storage';
 import type { TokenPair } from './types';
 
+// Resolution order: EXPO_PUBLIC_API_BASE_URL (inlined at build time, used by the
+// deployed web build) → app.json extra.apiBaseUrl → local dev default.
 const BASE_URL: string =
-  (Constants.expoConfig?.extra?.apiBaseUrl as string) ?? 'http://localhost:8000';
+  process.env.EXPO_PUBLIC_API_BASE_URL ||
+  (Constants.expoConfig?.extra?.apiBaseUrl as string) ||
+  'http://localhost:8000';
 
 export class ApiError extends Error {
   status: number;

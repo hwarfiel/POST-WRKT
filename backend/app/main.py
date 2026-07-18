@@ -10,6 +10,7 @@ from __future__ import annotations
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import get_settings
 from app.database import init_db
@@ -39,6 +40,19 @@ app = FastAPI(
     version="0.1.0",
     summary="Daily photo-based fitness social app. 'BeReal for fitness.'",
     lifespan=lifespan,
+)
+
+# CORS: the web frontend is served from a different origin and calls this API
+# from the browser. Auth uses Bearer tokens (not cookies), so credentials are off
+# and a wildcard origin is safe; set CORS_ORIGINS to lock it down per environment.
+_cors = _settings.cors_origins.strip()
+_allow_origins = ["*"] if _cors == "*" else [o.strip() for o in _cors.split(",") if o.strip()]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=_allow_origins,
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 for r in (auth, profiles, posts, feed, social, discover, notifications, admin):

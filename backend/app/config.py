@@ -30,6 +30,11 @@ class Settings(BaseSettings):
     database_url: str = "sqlite:///./postwrkt.db"
     redis_url: str = ""
 
+    # Web / CORS
+    # Comma-separated list of allowed browser origins for the API, or "*" for any.
+    # The deployed web frontend runs on a different origin, so it needs this.
+    cors_origins: str = "*"
+
     # Object storage
     storage_backend: str = "local"  # local | s3
     media_root: str = "./media"

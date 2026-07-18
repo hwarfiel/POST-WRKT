@@ -15,12 +15,31 @@ from app.config import get_settings
 
 settings = get_settings()
 
+
+def normalize_database_url(url: str) -> str:
+    """Return a SQLAlchemy URL that uses the driver we actually ship.
+
+    Managed platforms (Railway, Heroku, Render) inject a bare ``postgres://`` or
+    ``postgresql://`` URL, which SQLAlchemy resolves to the psycopg2 dialect — a
+    driver this project does not install. We ship psycopg v3, so rewrite bare
+    Postgres schemes to the explicit ``postgresql+psycopg`` dialect. Non-Postgres
+    URLs (e.g. the local SQLite default) pass through untouched.
+    """
+    if url.startswith("postgres://"):
+        url = "postgresql://" + url[len("postgres://") :]
+    if url.startswith("postgresql://"):
+        url = "postgresql+psycopg://" + url[len("postgresql://") :]
+    return url
+
+
+database_url = normalize_database_url(settings.database_url)
+
 # SQLite needs check_same_thread disabled for FastAPI's threadpool handlers.
 _connect_args = (
-    {"check_same_thread": False} if settings.database_url.startswith("sqlite") else {}
+    {"check_same_thread": False} if database_url.startswith("sqlite") else {}
 )
 
-engine = create_engine(settings.database_url, connect_args=_connect_args, future=True)
+engine = create_engine(database_url, connect_args=_connect_args, future=True)
 SessionLocal = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)
 
 
